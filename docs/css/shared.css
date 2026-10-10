@@ -20,7 +20,7 @@ body {
 	height: 32px;
 	pointer-events: none;
 	z-index: 99999;
-	transform: translate3d(-50%, -50%, 0);
+	transform: translate(0, 0);
 	will-change: transform;
 }
 
