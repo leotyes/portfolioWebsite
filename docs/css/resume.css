@@ -251,6 +251,17 @@ body {
 	margin-top: -4px;
 }
 
+@media screen and (min-width: 769px) and (max-width: 1399px) and (min-height: 501px) {
+	.left-deco {
+		height: 68vh;
+	}
+
+	.center-box {
+		width: 55vw;
+		height: 68vh;
+	}
+}
+
 @media (orientation: landscape) and (max-height: 500px) {
 	body {
 		justify-content: center;
