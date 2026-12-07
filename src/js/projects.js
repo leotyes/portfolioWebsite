@@ -7,6 +7,14 @@ const projects = {
 		devpost: "",
 	},
 
+	badminbuddy: {
+		title: "Badminbuddy",
+		text: "Badminbuddy is an autonomous badminton shuttlecock collection robot that uses computer vision, SLAM, and PID control to locate and navigate toward scattered birdies before collecting them. Built with Python, it features a fine-tuned YOLO11s object detection model trained on footage captured by the robot, alongside a custom-fine-tuned Vision-Language-Action (VLA) model based on Physical Intelligence's π0.5 for autonomous shuttlecock pickup. By automating repetitive multi-shuttle drill cleanup, Badminbuddy gives players and coaches more time to focus on training.",
+		image: "pictures/Badminbuddy-optimized.jpg",
+		github: "",
+		devpost: "",
+	},
+
 	circuitforge: {
 		title: "CircuitForge",
 		text: "CircuitForge is a web app that helps beginners get started with PCB design by placing components and showing necessary connections. It uses an .ioc file, a components list, and pictures of your hardware setup to accurately create to produce a KiCad file, which can be edited further. CircuitForge was made with React, FastAPI, and the Gemini API and won Best Usage of Generative AI at JAMHacks, the largest high school hackathon in Canada.",
@@ -70,6 +78,19 @@ const projects = {
 	},
 };
 
+const preloadedProjectImages = new Map();
+
+function preloadProjectImages() {
+	Object.values(projects).forEach(({ image: src }) => {
+		if (preloadedProjectImages.has(src)) return;
+
+		const image = new Image();
+		image.fetchPriority = "low";
+		image.src = src;
+		preloadedProjectImages.set(src, image);
+	});
+}
+
 function setProject(id) {
     const path = window.location.pathname.toLowerCase();
 
@@ -124,6 +145,9 @@ function bindProjectClicks() {
 }
 
 function initProjectsPage() {
+	if (!window.location.pathname.toLowerCase().endsWith("projects.html")) return;
+
+	preloadProjectImages();
 	bindProjectClicks();
 	setProject("portfolio");
 }
