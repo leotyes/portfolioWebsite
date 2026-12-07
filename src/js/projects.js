@@ -9,7 +9,7 @@ const projects = {
 
 	badminbuddy: {
 		title: "Badminbuddy",
-		text: "Badminbuddy is an autonomous badminton shuttlecock collection robot that uses computer vision, SLAM, and PID control to locate and navigate toward scattered birdies before collecting them. Built with Python, it features a fine-tuned YOLO11s object detection model trained on footage captured by the robot, alongside a custom-fine-tuned Vision-Language-Action (VLA) model based on Physical Intelligence's π0.5 for autonomous shuttlecock pickup. By automating repetitive multi-shuttle drill cleanup, Badminbuddy gives players and coaches more time to focus on training.",
+		text: "Badminbuddy is an autonomous badminton shuttlecock collection robot that uses computer vision, SLAM, and PID control to locate and navigate toward scattered birdies before collecting them. Built with Python, it features a fine-tuned YOLO11s object detection model trained on footage captured by the robot, alongside a custom-fine-tuned Vision-Language-Action model based on Physical Intelligence's π0.5 for autonomous shuttlecock pickup. By automating repetitive multi-shuttle drill cleanup, Badminbuddy gives players and coaches more time to focus on training.",
 		image: "pictures/Badminbuddy-optimized.jpg",
 		github: "",
 		devpost: "",
