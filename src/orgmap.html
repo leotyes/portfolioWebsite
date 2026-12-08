@@ -40,6 +40,22 @@ p{margin:0 0 12px;max-width:70ch}.mute{color:var(--mute)}
 .gl{fill:var(--mute);font-size:14px;font-weight:500}
 .nr{fill:#d6453d;font-size:13px;font-weight:500}
 .div{stroke:var(--line);stroke-width:1}
+.route-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:end;margin:20px 0 8px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.route-tools label{display:grid;gap:5px;font-weight:500}
+.route-tools select,.route-tools button{min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.route-tools button{background:#e07b16;color:#fff;border:0;font-weight:600;cursor:pointer}
+.route-status{margin:8px 0;color:var(--mute)}
+.route-steps{padding-left:26px}
+.route-steps li{margin:0 0 12px;padding-left:4px}
+.route-steps strong,.route-steps span{display:block}
+.route-steps span{color:var(--mute);font-size:14px}
+.map path.route-muted{opacity:.14!important}
+.map path.route-highlight{stroke-width:5!important;opacity:1!important}
+.map .nd.route-origin{stroke:#1f9a5a;stroke-width:4}
+.map .nd.route-destination{stroke:#e07b16;stroke-width:4}
+.map .grp.route-origin{stroke:#1f9a5a;stroke-width:3}
+.map .grp.route-destination{stroke:#e07b16;stroke-width:3}
+@media(max-width:700px){.route-tools{grid-template-columns:1fr}.route-tools button{width:100%}}
 </style>
 <section class="band">
 <h1>Organic reaction map</h1>
@@ -53,7 +69,18 @@ p{margin:0 0 12px;max-width:70ch}.mute{color:var(--mute)}
 <span><i style="background:#c2357f"></i>elimination</span>
 <span>★ mechanism drawn in the notes</span>
 </div>
-<div class="map scroll"><svg viewBox="0 0 1200 1080" role="img" aria-label="Reaction map linking every organic compound class in the notes, with reagents on each arrow"><defs><marker id="m-ox" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d6453d"/></marker><marker id="m-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7b4bc4"/></marker><marker id="m-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f9a5a"/></marker><marker id="m-add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e07b16"/></marker><marker id="m-con" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f74c9"/></marker><marker id="m-eli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2357f"/></marker></defs><rect class="grp" x="215" y="452" width="690" height="128" rx="14"/><text class="gl" x="232" y="476">alcohol</text><text class="nr" x="820" y="606" text-anchor="middle">[O]: no reaction</text><line class="div" x1="20" y1="972" x2="1180" y2="972"/><text class="gl" x="20" y="992">benzene (aromatic): substitution, ring stays intact</text><path d="M430 197 L430 86" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M482 197 L735 86" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M505 210 L707 210" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M708 232 L508 232" fill="none" stroke="#c2357f" stroke-width="2.4" marker-end="url(#m-eli)"/><path d="M196 405 L710 243" fill="none" stroke="#1f9a5a" stroke-width="2.4" marker-end="url(#m-sub)"/><path d="M362 243 L172 374" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M120 213 L120 374" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M405 243 L405 447" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M455 450 L455 246" fill="none" stroke="#c2357f" stroke-width="2.4" marker-end="url(#m-eli)"/><path d="M800 243 L800 447" fill="none" stroke="#1f9a5a" stroke-width="2.4" marker-end="url(#m-sub)"/><path d="M890 220 L1012 220" fill="none" stroke="#1f9a5a" stroke-width="2.4" marker-end="url(#m-sub)"/><path d="M900 580 L958 674" fill="none" stroke="#2f74c9" stroke-width="2.4" marker-end="url(#m-con)"/><path d="M285 568 L285 674" fill="none" stroke="#d6453d" stroke-width="2.4" marker-end="url(#m-ox)"/><path d="M315 677 L315 571" fill="none" stroke="#7b4bc4" stroke-width="2.4" marker-end="url(#m-red)"/><path d="M285 723 L285 834" fill="none" stroke="#d6453d" stroke-width="2.4" marker-end="url(#m-ox)"/><path d="M315 837 L315 726" fill="none" stroke="#7b4bc4" stroke-width="2.4" marker-end="url(#m-red)"/><path d="M545 568 L545 674" fill="none" stroke="#d6453d" stroke-width="2.4" marker-end="url(#m-ox)"/><path d="M575 677 L575 571" fill="none" stroke="#7b4bc4" stroke-width="2.4" marker-end="url(#m-red)"/><path d="M395 860 L582 860" fill="none" stroke="#2f74c9" stroke-width="2.4" marker-end="url(#m-con)"/><path d="M300 883 L300 930 L1090 930 L1090 886" fill="none" stroke="#2f74c9" stroke-width="2.4" marker-end="url(#m-con)"/><path d="M375 1035 L228 1035" fill="none" stroke="#1f9a5a" stroke-width="2.4" marker-end="url(#m-sub)"/><path d="M505 1035 L662 1035" fill="none" stroke="#1f9a5a" stroke-width="2.4" marker-end="url(#m-sub)"/><path d="M825 1035 L942 1035" fill="none" stroke="#7b4bc4" stroke-width="2.4" marker-end="url(#m-red)"/><rect class="nd" x="350.0" y="37" width="160" height="46" rx="10"/><text class="nt" x="430" y="65" text-anchor="middle">poly(alkene)</text><rect class="nd" x="50.0" y="167" width="140" height="46" rx="10"/><text class="nt" x="120" y="195" text-anchor="middle">alkyne</text><rect class="nd" x="360.0" y="197" width="140" height="46" rx="10"/><text class="nt" x="430" y="225" text-anchor="middle">alkene</text><rect class="nd" x="705.0" y="37" width="190" height="46" rx="10"/><text class="nt" x="800" y="65" text-anchor="middle">dihalogenoalkane</text><rect class="nd" x="710.0" y="197" width="180" height="46" rx="10"/><text class="nt" x="800" y="225" text-anchor="middle">halogenoalkane</text><rect class="nd" x="1015.0" y="197" width="150" height="46" rx="10"/><text class="nt" x="1090" y="225" text-anchor="middle">amine</text><rect class="nd" x="50.0" y="377" width="140" height="46" rx="10"/><text class="nt" x="120" y="405" text-anchor="middle">alkane</text><rect class="nd sub" x="225.0" y="522" width="150" height="46" rx="10"/><text class="nt" x="300" y="550" text-anchor="middle">primary</text><rect class="nd sub" x="485.0" y="522" width="150" height="46" rx="10"/><text class="nt" x="560" y="550" text-anchor="middle">secondary</text><rect class="nd sub" x="755.0" y="522" width="130" height="46" rx="10"/><text class="nt" x="820" y="550" text-anchor="middle">tertiary</text><rect class="nd" x="225.0" y="677" width="150" height="46" rx="10"/><text class="nt" x="300" y="705" text-anchor="middle">aldehyde</text><rect class="nd" x="485.0" y="677" width="150" height="46" rx="10"/><text class="nt" x="560" y="705" text-anchor="middle">ketone</text><rect class="nd" x="205.0" y="837" width="190" height="46" rx="10"/><text class="nt" x="300" y="865" text-anchor="middle">carboxylic acid</text><rect class="nd" x="585.0" y="837" width="130" height="46" rx="10"/><text class="nt" x="650" y="865" text-anchor="middle">ester</text><rect class="nd" x="940.0" y="677" width="140" height="46" rx="10"/><text class="nt" x="1010" y="705" text-anchor="middle">ether</text><rect class="nd" x="1015.0" y="837" width="150" height="46" rx="10"/><text class="nt" x="1090" y="865" text-anchor="middle">amide</text><rect class="nd" x="55.0" y="1012" width="170" height="46" rx="10"/><text class="nt" x="140" y="1040" text-anchor="middle">halogenobenzene</text><rect class="nd" x="375.0" y="1012" width="130" height="46" rx="10"/><text class="nt" x="440" y="1040" text-anchor="middle">benzene</text><rect class="nd" x="665.0" y="1012" width="160" height="46" rx="10"/><text class="nt" x="745" y="1040" text-anchor="middle">nitrobenzene</text><rect class="nd" x="946.0" y="1012" width="244" height="46" rx="10"/><text class="nt" x="1068" y="1040" text-anchor="middle">phenylamine (benzenamine)</text><text class="el" x="420" y="147" text-anchor="end">polymerise</text><text class="el" x="645" y="115" text-anchor="middle" transform="rotate(-23.7 645 115)">+ X₂ (halogenation)</text><text class="el" x="606" y="200" text-anchor="middle">+ HX (Markovnikov)</text><text class="el" x="606" y="254" text-anchor="middle">NaOCH₂CH₃ (ethoxide)</text><text class="el" x="571" y="303" text-anchor="middle" transform="rotate(-17.5 571 303)">+ X₂, UV light ★</text><text class="el" x="271" y="295" text-anchor="middle" transform="rotate(-34.6 271 295)">+ H₂, Ni (Pt/Pd), heat</text><text class="el" x="130" y="298" text-anchor="start">+ 2H₂, Ni, heat</text><text class="el" x="395" y="428" text-anchor="end">+ H₂O (Markovnikov)</text><text class="el" x="465" y="428" text-anchor="start">conc. H₂SO₄ (dehydration)</text><text class="el" x="810" y="350" text-anchor="start">NaOH(aq), OH⁻ ★</text><text class="el" x="951" y="208" text-anchor="middle">+ amine</text><text class="el" x="951" y="242" text-anchor="middle">N needs ≥1 H</text><text class="el" x="968" y="628" text-anchor="start">+ alcohol, −H₂O</text><text class="el" x="277" y="626" text-anchor="end">[O] K₂Cr₂O₇</text><text class="el" x="323" y="626" text-anchor="start">[H] LiAlH₄</text><text class="el" x="277" y="782" text-anchor="end">[O] reflux, H₂O</text><text class="el" x="323" y="782" text-anchor="start">[H] LiAlH₄</text><text class="el" x="537" y="626" text-anchor="end">[O] K₂Cr₂O₇</text><text class="el" x="583" y="626" text-anchor="start">[H] LiAlH₄</text><text class="el" x="488" y="848" text-anchor="middle">+ alcohol, −H₂O</text><text class="el" x="700" y="920" text-anchor="middle">+ amine, −H₂O</text><text class="el" x="302" y="1023" text-anchor="middle">+ X₂, FeBr₃</text><text class="el" x="584" y="1023" text-anchor="middle">+ HNO₃</text><text class="el" x="584" y="1057" text-anchor="middle">H₂SO₄, heat</text><text class="el" x="884" y="1023" text-anchor="middle">Sn, [H]</text><text class="el" x="884" y="1057" text-anchor="middle">reflux, NaOH</text></svg></div>
+<form id="route-form" class="route-tools">
+<label>Origin
+<select id="route-origin" required><option value="">Choose a starting compound</option></select>
+</label>
+<label>Destination
+<select id="route-destination" required><option value="">Choose a target compound</option></select>
+</label>
+<button type="submit">Find route</button>
+</form>
+<p id="route-status" class="route-status" role="status" aria-live="polite">Choose an origin and destination to find a route.</p>
+<ol id="route-steps" class="route-steps"></ol>
+<div class="map scroll"><svg viewBox="0 0 1200 1080" role="img" aria-label="Reaction map linking every organic compound class in the notes, with reagents on each arrow"><defs><marker id="m-ox" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d6453d"/></marker><marker id="m-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7b4bc4"/></marker><marker id="m-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f9a5a"/></marker><marker id="m-add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e07b16"/></marker><marker id="m-con" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f74c9"/></marker><marker id="m-eli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2357f"/></marker></defs><rect class="grp" x="215" y="452" width="690" height="128" rx="14"/><text class="gl" x="232" y="476">alcohol</text><text class="nr" x="820" y="606" text-anchor="middle">[+O]: no reaction</text><line class="div" x1="20" y1="972" x2="1180" y2="972"/><text class="gl" x="20" y="992">benzene (aromatic): substitution, ring stays intact</text><path d="M430 197 L430 86" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M150 167 L347 72" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M482 197 L735 86" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M505 210 L707 210" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M708 232 L508 232" fill="none" stroke="#c2357f" stroke-width="2.4" marker-end="url(#m-eli)"/><path d="M196 405 L710 243" fill="none" stroke="#1f9a5a" stroke-width="2.4" marker-end="url(#m-sub)"/><path d="M362 243 L172 374" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M120 213 L120 374" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M405 243 L405 447" fill="none" stroke="#e07b16" stroke-width="2.4" marker-end="url(#m-add)"/><path d="M455 450 L455 246" fill="none" stroke="#c2357f" stroke-width="2.4" marker-end="url(#m-eli)"/><path d="M800 243 L800 447" fill="none" stroke="#1f9a5a" stroke-width="2.4" marker-end="url(#m-sub)"/><path d="M890 220 L1012 220" fill="none" stroke="#1f9a5a" stroke-width="2.4" marker-end="url(#m-sub)"/><path d="M900 580 L958 674" fill="none" stroke="#2f74c9" stroke-width="2.4" marker-end="url(#m-con)"/><path d="M285 568 L285 674" fill="none" stroke="#d6453d" stroke-width="2.4" marker-end="url(#m-ox)"/><path d="M315 677 L315 571" fill="none" stroke="#7b4bc4" stroke-width="2.4" marker-end="url(#m-red)"/><path d="M285 723 L285 834" fill="none" stroke="#d6453d" stroke-width="2.4" marker-end="url(#m-ox)"/><path d="M315 837 L315 726" fill="none" stroke="#7b4bc4" stroke-width="2.4" marker-end="url(#m-red)"/><path d="M545 568 L545 674" fill="none" stroke="#d6453d" stroke-width="2.4" marker-end="url(#m-ox)"/><path d="M575 677 L575 571" fill="none" stroke="#7b4bc4" stroke-width="2.4" marker-end="url(#m-red)"/><path d="M395 860 L582 860" fill="none" stroke="#2f74c9" stroke-width="2.4" marker-end="url(#m-con)"/><path d="M300 883 L300 930 L1090 930 L1090 886" fill="none" stroke="#2f74c9" stroke-width="2.4" marker-end="url(#m-con)"/><path d="M375 1035 L228 1035" fill="none" stroke="#1f9a5a" stroke-width="2.4" marker-end="url(#m-sub)"/><path d="M505 1035 L662 1035" fill="none" stroke="#1f9a5a" stroke-width="2.4" marker-end="url(#m-sub)"/><path d="M825 1035 L942 1035" fill="none" stroke="#7b4bc4" stroke-width="2.4" marker-end="url(#m-red)"/><rect class="nd" x="350.0" y="37" width="160" height="46" rx="10"/><text class="nt" x="430" y="65" text-anchor="middle">polymer</text><rect class="nd" x="50.0" y="167" width="140" height="46" rx="10"/><text class="nt" x="120" y="195" text-anchor="middle">alkyne</text><rect class="nd" x="360.0" y="197" width="140" height="46" rx="10"/><text class="nt" x="430" y="225" text-anchor="middle">alkene</text><rect class="nd" x="705.0" y="37" width="190" height="46" rx="10"/><text class="nt" x="800" y="65" text-anchor="middle">dihalogenoalkane</text><rect class="nd" x="710.0" y="197" width="180" height="46" rx="10"/><text class="nt" x="800" y="225" text-anchor="middle">halogenoalkane</text><rect class="nd" x="1015.0" y="197" width="150" height="46" rx="10"/><text class="nt" x="1090" y="225" text-anchor="middle">amine</text><rect class="nd" x="50.0" y="377" width="140" height="46" rx="10"/><text class="nt" x="120" y="405" text-anchor="middle">alkane</text><rect class="nd sub" x="225.0" y="522" width="150" height="46" rx="10"/><text class="nt" x="300" y="550" text-anchor="middle">primary</text><rect class="nd sub" x="485.0" y="522" width="150" height="46" rx="10"/><text class="nt" x="560" y="550" text-anchor="middle">secondary</text><rect class="nd sub" x="755.0" y="522" width="130" height="46" rx="10"/><text class="nt" x="820" y="550" text-anchor="middle">tertiary</text><rect class="nd" x="225.0" y="677" width="150" height="46" rx="10"/><text class="nt" x="300" y="705" text-anchor="middle">aldehyde</text><rect class="nd" x="485.0" y="677" width="150" height="46" rx="10"/><text class="nt" x="560" y="705" text-anchor="middle">ketone</text><rect class="nd" x="205.0" y="837" width="190" height="46" rx="10"/><text class="nt" x="300" y="865" text-anchor="middle">carboxylic acid</text><rect class="nd" x="585.0" y="837" width="130" height="46" rx="10"/><text class="nt" x="650" y="865" text-anchor="middle">ester</text><rect class="nd" x="940.0" y="677" width="140" height="46" rx="10"/><text class="nt" x="1010" y="705" text-anchor="middle">ether</text><rect class="nd" x="1015.0" y="837" width="150" height="46" rx="10"/><text class="nt" x="1090" y="865" text-anchor="middle">amide</text><rect class="nd" x="55.0" y="1012" width="170" height="46" rx="10"/><text class="nt" x="140" y="1040" text-anchor="middle">halogenobenzene</text><rect class="nd" x="375.0" y="1012" width="130" height="46" rx="10"/><text class="nt" x="440" y="1040" text-anchor="middle">benzene</text><rect class="nd" x="665.0" y="1012" width="160" height="46" rx="10"/><text class="nt" x="745" y="1040" text-anchor="middle">nitrobenzene</text><rect class="nd" x="946.0" y="1012" width="244" height="46" rx="10"/><text class="nt" x="1068" y="1040" text-anchor="middle">phenylamine (benzenamine)</text><text class="el" x="420" y="147" text-anchor="end">polymerise</text><text class="el" x="246" y="111" text-anchor="middle" transform="rotate(-25.7 246 111)">polymerise</text><text class="el" x="645" y="115" text-anchor="middle" transform="rotate(-23.7 645 115)">+ X₂ (halogenation)</text><text class="el" x="606" y="200" text-anchor="middle">+ HX (Markovnikov)</text><text class="el" x="606" y="254" text-anchor="middle">+ NaOCH₂CH₃</text><text class="el" x="571" y="303" text-anchor="middle" transform="rotate(-17.5 571 303)"><tspan x="571" dy="0">+ X₂ ★</tspan><tspan x="571" dy="15">UV</tspan><tspan x="571" dy="15">light</tspan></text><text class="el" x="271" y="250" text-anchor="middle" transform="rotate(-34.6 271 295)"><tspan x="271" dy="0">+ H₂</tspan><tspan x="271" dy="15">(Pt/Pd)</tspan><tspan x="271" dy="15">Ni</tspan><tspan x="271" dy="15">Δ</tspan></text><text class="el" x="130" y="283" text-anchor="start"><tspan x="130" dy="0">+ 2H₂</tspan><tspan x="130" dy="15">Ni</tspan><tspan x="130" dy="15">Δ</tspan></text><text class="el" x="395" y="428" text-anchor="end">+ H₂O (Markovnikov)</text><text class="el" x="465" y="428" text-anchor="start">H₂SO₄</text><text class="el" x="810" y="343" text-anchor="start"><tspan x="810" dy="0">+ OH⁻ ★</tspan><tspan x="810" dy="15">(NaOH(aq))</tspan></text><text class="el" x="951" y="208" text-anchor="middle">+ amine</text><text class="el" x="951" y="242" text-anchor="middle">N needs ≥1 H</text><text class="el" x="968" y="621" text-anchor="start"><tspan x="968" dy="0">+ alcohol</tspan><tspan x="968" dy="15">−H₂O</tspan></text><text class="el" x="277" y="626" text-anchor="end">[+O]</text><text class="el" x="323" y="626" text-anchor="start">[+H]</text><text class="el" x="277" y="767" text-anchor="end"><tspan x="277" dy="0">[+O]</tspan><tspan x="277" dy="15">reflux</tspan><tspan x="277" dy="15">H₂O</tspan></text><text class="el" x="323" y="782" text-anchor="start">[+H]</text><text class="el" x="537" y="626" text-anchor="end">[+O]</text><text class="el" x="583" y="626" text-anchor="start">[+H]</text><text class="el" x="488" y="848" text-anchor="middle">+ alcohol</text><text class="el" x="488" y="878" text-anchor="middle">−H₂O</text><text class="el" x="700" y="920" text-anchor="middle">+ amine</text><text class="el" x="700" y="948" text-anchor="middle">−H₂O</text><text class="el" x="302" y="1008" text-anchor="middle"><tspan x="302" dy="0">+ X₂</tspan><tspan x="302" dy="15">FeBr₃</tspan></text><text class="el" x="584" y="1008" text-anchor="middle"><tspan x="584" dy="0">+ HNO₃</tspan><tspan x="584" dy="15">H₂SO₄</tspan></text><text class="el" x="584" y="1053" text-anchor="middle">Δ</text><text class="el" x="884" y="1008" text-anchor="middle"><tspan x="884" dy="0">Sn</tspan><tspan x="884" dy="15">[+H]</tspan></text><text class="el" x="884" y="1053" text-anchor="middle"><tspan x="884" dy="0">reflux</tspan><tspan x="884" dy="15">NaOH</tspan></text></svg></div>
 </section>
 
 <style>
@@ -64,62 +91,440 @@ th{font-weight:600;color:var(--mute);font-size:13px}
 tbody tr.grp-h td{font-weight:600;padding-top:20px;border-bottom:2px solid var(--line)}
 @media(max-width:600px){tr.grp-h td{padding-inline-start:0}tr.grp-h td::before{content:none}}
 .notes li{margin-bottom:8px;max-width:75ch}
+svg.board{display:block;width:100%;max-width:620px;min-width:420px;height:auto}
+.board .bn text{fill:var(--ink);font-size:19px;font-weight:500}.board .bn text.hb{fill:#2f74c9;font-weight:600}
+.board .bl text{fill:var(--ink);font-size:15px}.board .hbl text{fill:#2f74c9;font-weight:600}
+.arw{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .6em;font-size:.85em;line-height:1.2;text-align:center}
+.arw .ab{display:block;min-height:.6em;white-space:nowrap}
+.arw .ln{display:block;align-self:stretch;min-width:3em;height:0;border-top:1.6px solid currentColor;position:relative;margin:3px 0}
+.arw .ln::after{content:"";position:absolute;right:-2px;top:-5.5px;border:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+.arw.plain .ln{margin:0}
+tr.rxr{cursor:pointer}tr.rxr:hover td{background:var(--card)}
+.exbtn{font:inherit;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.map path.hit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer;pointer-events:stroke}
+.map path.hit:hover{stroke:rgba(127,127,127,.18)}
+dialog#exd{width:min(1100px,96vw);border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:20px 22px}
+dialog#exd::backdrop{background:rgba(0,0,0,.4)}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.exhead h3{margin:0;font-size:20px}
+#ex-close{font:inherit;border:0;background:none;color:var(--ink);font-size:18px;cursor:pointer;padding:4px 8px}
+#ex-body h4{margin:16px 0 6px;font-size:15px;color:var(--mute);font-weight:600}
+.eq{display:flex;flex-wrap:nowrap;overflow-x:auto;align-items:center;gap:6px 4px;padding:10px 12px;margin:6px 0;background:var(--card);border-radius:8px;font-size:17px}
+.exn{margin:4px 0 10px;color:var(--mute);font-size:14px}
+.et{white-space:nowrap;margin:0 4px}
+.snotes{margin-top:14px;padding:10px 14px;border-left:3px solid var(--line);background:var(--card);border-radius:0 8px 8px 0}
+.snotes h4{margin:0 0 6px!important;color:var(--ink)!important}
+.snotes ul{margin:0;padding-left:20px}.snotes li{margin:3px 0;font-size:14.5px}
+svg.mol{display:block;overflow:visible;font:15px "IBM Plex Sans",system-ui,sans-serif;fill:currentColor;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+svg.mol text{stroke:none}
+.warn{margin:12px 0 4px;padding:6px 10px;border-radius:6px;background:#fdecc8;color:#7a4b00;font-weight:600;font-size:14px}
 </style>
+<dialog id="exd" aria-labelledby="ex-title"><div class="exhead"><h3 id="ex-title"></h3><button type="button" id="ex-close" aria-label="Close">✕</button></div><div id="ex-body"></div></dialog>
 <section class="band">
 <h2>Every reaction, with conditions</h2>
+<p class="mute">Click an arrow on the map or a row in the table to see the example from the slides.</p>
 <table class="stack">
-<thead><tr><th>From</th><th>To</th><th>Type</th><th>Reagents and conditions</th><th>By-product</th><th>Watch for</th></tr></thead>
+<thead><tr><th>From</th><th>To</th><th>Type</th><th>Reagents and conditions</th><th>By-product</th><th>Watch for</th><th>Example</th></tr></thead>
 <tbody id="rx"></tbody>
 </table>
+</section>
+
+<section class="band" id="priority">
+<h2>Naming priority and polarity order (Lowest to Highest)</h2>
+<div class="scroll"><svg class="board" viewBox="0 0 560 450" role="img" aria-label="Naming priority and polarity order: alkane, alkene, alkyne (LDF only; alkene and alkyne double/triple bond strength), then ether, amine, alcohol, ketone, aldehyde, amide, ester, carboxylic acid (LDF + polarity). Amine, alcohol, amide and carboxylic acid have H-bonding.">
+<defs><marker id="bh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f74c9"/></marker></defs>
+<g class="bn">
+<text x="20" y="30">Alkane</text><text x="20" y="68">Alkene</text><text x="20" y="106">Alkyne</text>
+<text x="20" y="144">Ether</text><text x="20" y="182" class="hb">Amine</text><text x="20" y="220" class="hb">Alcohol</text>
+<text x="20" y="258">Ketone</text><text x="20" y="296">Aldehyde</text><text x="20" y="334" class="hb">Amide</text>
+<text x="20" y="372">Ester</text><text x="20" y="410" class="hb">Carboxylic Acid</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="1.6">
+<path d="M98 24H112V102H98"/>
+<path d="M120 62H134V102H120"/>
+<path d="M175 138H190V406H175"/>
+</g>
+<g class="bl">
+<text x="118" y="22">LDF only</text>
+<text x="144" y="87">double/triple bond strength</text>
+<text x="200" y="143">LDF + polarity</text>
+</g>
+<g fill="none" stroke="#2f74c9" stroke-width="1.8">
+<path d="M88 176C170 170 220 172 300 205" marker-end="url(#bh)"/>
+<path d="M92 214C150 210 220 205 300 208" marker-end="url(#bh)"/>
+<path d="M78 328C170 322 230 330 300 352" marker-end="url(#bh)"/>
+<path d="M200 391C205 362 240 354 300 356" marker-end="url(#bh)"/>
+</g>
+<g class="bl hbl"><text x="308" y="212">H-bonding</text><text x="308" y="360">H-bonding</text></g>
+</svg></div>
+</section>
+
+<section class="band">
+<h2>Things to notice</h2>
+<ul class="notes">
+<li>Just because something is written above the arrow does not mean it is a catalyst. Sometimes it is also a reactant, just not the primary reactant, so we put it on the arrow.</li>
+</ul>
 </section>
 
 <section class="band">
 <h2>Things to double-check in the notes</h2>
 <ul class="notes">
-<li>The oxidation slides write the by-product as H₂. With [O] as the oxidant, the balanced by-product is water: CH₃CH₂OH + [O] → CH₃CHO + H₂O.</li>
-<li>K₂Cr₂O₇ is called a catalyst, but it is the oxidising agent (acidified, orange Cr₂O₇²⁻ turns green Cr³⁺). It gets used up.</li>
-<li>The nitrobenzene slide shows + NH₃ and + HNO₂. The usual reagents are Sn and concentrated HCl under reflux, then NaOH to free the amine. The by-product is water: C₆H₅NO₂ + 6[H] → C₆H₅NH₂ + 2H₂O.</li>
-<li>One elimination slide lists CH₃OCH₃ as a product of the ethoxide reaction. The correct by-product is ethanol, which the later slide shows.</li>
+<li>Oxidation by-product (slides 49–50): the slides give + H₂. The page uses H₂O for alcohol → aldehyde and alcohol → ketone (the 2 H lost join the [+O]), and no by-product for aldehyde → acid (the [+O] is simply added).</li>
+<li>Reduction reactants (slide 51): the slide shows + H₂ alongside [+H] on the arrow. The map and table show only [+H].</li>
+<li>Nitrobenzene → phenylamine (slide 54): the slide shows + NH₃ and + HNO₂. The page leaves out NH₃ and gives H₂O, since [+H] reduces the NO₂ group: C₆H₅NO₂ + 6[+H] → C₆H₅NH₂ + 2H₂O.</li>
+<li>Ethoxide elimination by-product (slides 44 and 48): slide 44 gives CH₃OCH₃ with HOCH₂CH₃ in brackets; slide 48 gives HOCH₂CH₃. The page uses ethanol (HOCH₂CH₃).</li>
+<li>Hydration (slide 47): the slide shows only + H₂O. Alkene hydration normally needs an acid catalyst, which the slide doesn't show.</li>
 </ul>
 </section>
 
 <script>
 {
 const C={ox:['#d6453d','oxidation'],red:['#7b4bc4','reduction'],sub:['#1f9a5a','substitution'],add:['#e07b16','addition'],con:['#2f74c9','condensation'],eli:['#c2357f','elimination']};
+const M=(...rows)=>({m:rows});
+const molSVG=(()=>{
+const GX=20,GY=15,SUBS=/[₀-₉ₙ⁻⁺•]/;
+const tw=s=>[...s].reduce((w,ch)=>w+(SUBS.test(ch)?5.5:(ch==='C'||ch==='O'||ch==='N'||ch==='H'?10.5:8.5)),0);
+const DIRS={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1],ul:[-.7,-.7],dl:[-.7,.7],ur:[.7,-.7],dr:[.7,.7]};
+return rows=>{
+const g=rows.map(r=>r.split(' '));
+const atoms=[],at={};
+g.forEach((row,r)=>{if(r%2)return;row.forEach((cell,c)=>{if(c%2||cell==='.'||!cell)return;
+let lab=cell,stubs=null,rad=null;
+const m=lab.match(/^(.*)\{(.*)\}$/);if(m){lab=m[1];stubs=m[2]?m[2].split(','):[]}
+const rm=lab.match(/^(.*?)•([udlr]?)$/);if(rm&&lab!=='•'){lab=rm[1];rad=rm[2]||'r'}
+const a={r,c,lab,stubs,rad,x:c*GX,y:r*GY,bonds:[]};atoms.push(a);at[r+','+c]=a})});
+const bonds=[];
+const link=(r1,c1,r2,c2,o,dir1,dir2,dash)=>{const A=at[r1+','+c1],B=at[r2+','+c2];if(!A||!B)return;bonds.push({A,B,o,dash});A.bonds.push([dir1,o]);B.bonds.push([dir2,o])};
+g.forEach((row,r)=>row.forEach((cell,c)=>{
+if(r%2===0&&c%2===1){const o={'-':1,'=':2,'≡':3,'~':1}[cell];if(o)link(r,c-1,r,c+1,o,'r','l',cell==='~')}
+else if(r%2===1&&c%2===0){const o={'|':1,'‖':2}[cell];if(o)link(r-1,c,r+1,c,o,'d','u')}
+else if(r%2===1&&c%2===1){if(cell==='\\')link(r-1,c-1,r+1,c+1,1,'dr','ul');if(cell==='/')link(r+1,c-1,r-1,c+1,1,'ur','dl')}
+}));
+const out=[];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+const ext=(x,y)=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)};
+const hw=a=>a.lab==='Bz'?0:tw(a.lab)/2+2;
+const ring=a=>a.lab==='Bz';
+const endPt=(a,ux,uy)=>{
+if(ring(a))return [a.x+ux*20,a.y+12+(uy<0?-20:20)*Math.abs(uy)-(uy<0?0:0)];
+if(Math.abs(uy)<.01)return [a.x+ux*hw(a),a.y];
+if(Math.abs(ux)<.01)return [a.x,a.y+uy*9];
+return [a.x+Math.sign(ux)*Math.max(7,Math.min(hw(a),12.5)),a.y+Math.sign(uy)*7.5]};
+for(const b of bonds){
+const dx=b.B.x-b.A.x,dy=b.B.y-b.A.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+let [ax,ay]=endPt(b.A,ux,uy),[bx,by]=endPt(b.B,-ux,-uy);
+if(ring(b.B)&&uy>0){bx=b.B.x;by=b.B.y-8}
+if(ring(b.A)&&uy<0){ax=b.A.x;ay=b.A.y-8}
+const px=-uy,py=ux,offs=b.o===1?[0]:b.o===2?[-2.6,2.6]:[-3.6,0,3.6];
+for(const o of offs)out.push(`<line x1="${ax+px*o}" y1="${ay+py*o}" x2="${bx+px*o}" y2="${by+py*o}"${b.dash?' stroke-dasharray="3 3"':''}/>`);
+ext(ax,ay);ext(bx,by)}
+const brackets=[];
+for(const a of atoms){
+if(a.lab==='['||a.lab==='[ₙ'||a.lab===']ₙ'||a.lab===']'){brackets.push(a);continue}
+if(ring(a)){const cx=a.x,cy=a.y+12,R=20;const pts=[...Array(6)].map((_,k)=>{const t=(-90+60*k)*Math.PI/180;return `${cx+R*Math.cos(t)},${cy+R*Math.sin(t)}`}).join(' ');
+out.push(`<polygon points="${pts}" fill="none"/><circle cx="${cx}" cy="${cy}" r="9" fill="none"/>`);ext(cx-R,cy-R);ext(cx+R,cy+R);continue}
+out.push(`<text x="${a.x}" y="${a.y+5.5}" text-anchor="middle">${a.lab}</text>`);ext(a.x-hw(a),a.y-9);ext(a.x+hw(a),a.y+8);
+const occ=new Set(a.bonds.map(b=>b[0]));if(a.rad)occ.add(a.rad);
+if(a.rad){const[dx,dy]=DIRS[a.rad];const rx=a.x+dx*(hw(a)+3),ry=a.y+dy*12;out.push(`<circle cx="${rx}" cy="${ry}" r="2.2" fill="currentColor" stroke="none"/>`);ext(rx-3,ry-3);ext(rx+3,ry+3)}
+let st=a.stubs;
+if(!st&&a.lab==='C'){const n=4-a.bonds.reduce((s,b)=>s+b[1],0)-(a.rad?1:0);st=['l','r','u','d'].filter(d=>!occ.has(d)).slice(0,Math.max(0,n))}
+for(const d of st||[]){const[dx,dy]=DIRS[d];const s0=Math.abs(dy)<.01?hw(a)+1:Math.abs(dx)<.01?9:8,s1=s0+(Math.abs(dx)>.01&&Math.abs(dy)>.01?7:8);
+const xa=a.x+dx*s0,ya=a.y+dy*s0,xb=a.x+dx*s1,yb=a.y+dy*s1;out.push(`<line x1="${xa}" y1="${ya}" x2="${xb}" y2="${yb}"/>`);ext(xb,yb)}}
+for(const a of brackets){const t=y0-3,b=y1+3,x=a.x;
+if(a.lab.startsWith('[')){out.push(`<path d="M${x+5} ${t}H${x}V${b}H${x+5}" fill="none"/>`);ext(x-1,t)}
+else{out.push(`<path d="M${x-5} ${t}H${x}V${b}H${x-5}" fill="none"/><text x="${x+3}" y="${b+4}" font-size="12">n</text>`);ext(x+11,b+6)}}
+const p=4,W=x1-x0+2*p,H=y1-y0+2*p;
+return `<svg class="mol" width="${W.toFixed(0)}" height="${H.toFixed(0)}" viewBox="${(x0-p).toFixed(1)} ${(y0-p).toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}" aria-hidden="true">${out.join('')}</svg>`;
+}})();
+const ETH=M('C{ul,dl} = C{ur,dr}');
+const ALD=M('. . . . O','. . . . ‖','C - C - C','. . . . . \\','. . . . . . H');
+const ACID=M('. . . . O','. . . . ‖','C - C - C','. . . . . \\','. . . . . . OH');
+const SEC=M('. . OH','. . |','C - C - C','. . |','. . H');
+const KET=M('. . O','. . ‖','C - C - C');
+const DELOC='Alkenes/alkynes undergo addition reactions due to delocalized electrons at the double/triple bond (slide 45)';
+const HYD='Addition of H₂ to make an alkane (hydrogenation) (slide 45)';
+const KCR='Use K₂Cr₂O₇ as a catalyst to run oxidation rxn\'s on alcohol (slide 49)';
+const OXR='Oxidation is represented as [+O] (slide 49)';
+const RED='Can reverse the rxn\'s using a reducing agent, LiAlH₄ [+H] (slide 51)';
+const POLY=['Polymers are made of many monomers: individual organic compounds later added together (slide 57)','Addition polymer: need a double or triple bond to be present (slide 57)','To stop the chain we must inject H₂, X₂ (halogens), or acid; can be any combination of molecules (slide 57)'];
+const BZ=['Benzene will mainly undergo substitution rxn\'s (slide 53)','Resonance gives this compound strength; breaking the double bonds will weaken the structure (slide 53)'];
+const NOTES={
+'alkane>halogenoalkane':['Alkanes can only undergo substitution reactions (slide 41)','Halogenation: sub out a H for any halogen (slide 41)','3 step process: initiation, propagation, termination (slide 41)','I• is a radical (slide 41)'],
+'alkene>alkane':[DELOC,HYD,'Δ = heat (slide 45)'],
+'alkyne>alkane':[DELOC,HYD,'Δ = heat (slide 45)'],
+'alkene>dihalogenoalkane':[DELOC,'Addition of halogen; halogenation (slide 46)'],
+'alkene>halogenoalkane':[DELOC,'Addition of binary acid (containing halogen) (slide 46)','Markovnikov Rule: H will attach to the carbon with more hydrogens (slide 46)'],
+'alkene>alcohol':[DELOC,'Addition of H₂O (HOH) (slide 47)'],
+'alkene>polymer':POLY,
+'alkyne>polymer':POLY,
+'halogenoalkane>alcohol':['Nucleophilic substitution (slide 43)','Nucleophile is an electron rich atom/molecule (slide 43)','Ex. OH⁻ (typically add NaOH(aq)) (slide 43)'],
+'halogenoalkane>alkene':['Elimination reaction (slides 44, 48)'],
+'halogenoalkane>amine':['Add the amine to the newly formed halogenoalkane: makes a substitution rxn (slide 48)','Must have at least 1 H on the N (slide 48)'],
+'alcohol>alkene':['Elimination reaction (slides 44, 48)'],
+'alcohol + alcohol>ether':['Add any 2 alcohols together (slide 49)','Condensation rxn (slide 49)'],
+'primary alcohol>aldehyde':[KCR,OXR,'Primary alcohol: 2 H\'s on the carbon with the OH (slide 43)'],
+'aldehyde>carboxylic acid':[KCR,OXR],
+'secondary alcohol>ketone':[KCR,OXR,'Secondary alcohol: 1 H on the carbon with the OH (slide 43)'],
+'tertiary alcohol>no reaction':[KCR,OXR,'Tertiary alcohol: no H\'s on the carbon with the OH (slide 43)'],
+'carboxylic acid>aldehyde':[RED],
+'aldehyde>primary alcohol':[RED],
+'ketone>secondary alcohol':[RED],
+'carboxylic acid + alcohol>ester':['Ester: carboxylic acid + alcohol (slide 52)','Condensation rxn\'s due to release of water (slide 52)'],
+'carboxylic acid + amine>amide':['Amide: carboxylic acid + amine (slide 52)','Condensation rxn\'s due to release of water (slide 52)'],
+'benzene>halogenobenzene':[...BZ,'X₂ = any halogen (slide 53)'],
+'benzene>nitrobenzene':BZ,
+};
+const EX={
+'alkane>halogenoalkane':[
+{h:'Initiation'},
+{l:['I₂'],a:['UV'],b:['light'],r:['2I•']},
+{h:'Propagation (only need 2 steps)'},
+{l:[M('C - C - C'),'+ I•'],r:[M('C - C - C•'),'+ HI']},
+{l:[M('C - C - C•'),'+ I₂'],r:[M('C - C - C - I'),'+ I•']},
+{l:[M('C - C - C - I'),'+ I•'],r:[M('C - C•d - C - I'),'+ HI']},
+{l:[M('C - C•d - C - I'),'+ I₂'],r:[M('C - C - C - I','. . |','. . I'),'+ I•']},
+{h:'Termination: no more UV light, add any 2 radicals (only need to show 1 reaction)'},
+{l:['I• + I•'],r:['I₂']},
+{l:[M('C - C - C•'),'+ I•'],r:[M('C - C - C - I')]},
+{l:[M('C - C - C•'),'+',M('C - C - C•')],r:[M('C - C - C - C - C - C')]}],
+'alkene>alkane':[
+{l:[ETH,'+ H₂'],a:['(Pt/Pd)','Ni'],b:['Δ'],r:[M('H . H','| . |','C - C')]}],
+'alkyne>alkane':[
+{l:[M('C ≡ C'),'+ 2H₂'],a:['Ni'],b:['Δ'],r:[M('. . H . H','. . | . |','H - C - C - H')]}],
+'alkene>dihalogenoalkane':[
+{l:[M('C = C'),'+ Br₂'],r:[M('C - C','| . |','Br . Br')]}],
+'alkene>halogenoalkane':[
+{l:[M('C = C'),'+ HCl'],r:[M('C - C','| . |','H . Cl'),'(',M('C - C','| . |','Cl . H'),')']},
+{l:[M('C = C - C'),'+ HCl'],r:[M('C - C - C','| . |','H . Cl')]},
+{l:[M('C - C = C - C'),'+ HBr'],r:[M('. . H . Br','. . | . |','C - C - C - C'),'or',M('. . Br . H','. . | . |','C - C - C - C')]},
+{l:[M('C - C = C - C - C'),'+ HBr'],r:[M('. . Br . H','. . | . |','C - C - C - C - C')]},
+],
+'alkene>alcohol':[
+{l:[ETH,'+ H₂O (HOH)'],r:[M('H','|','C - C - OH')]},
+{l:[M('C = C - C'),'+ H₂O'],r:[M('. . OH','. . |','C - C - C','| . . . .','H')]}],
+'alkene>polymer':[
+{l:[ETH,'+',ETH],r:[M('[ ~ C - C - C - C ~ ]ₙ')]},
+{l:[M('. . Cl','. . |','C = C - C'),'+',M('. . . . F','. . . /','C{ul,dl} = C','. . . \\','. . . . F')],r:[M('. . . . Cl . . . F . .','. . . . | . . . | . .','[ ~ C - C - C - C ~ ]ₙ','. . . . | . . . | . .','. . . . C . . . F . .')]}],
+'alkyne>polymer':[
+{n:'The slides have no alkyne example. Slide 57 only says a double or triple bond must be present.'}],
+'halogenoalkane>alcohol':[
+{l:[M('C - C - C - I')],r:[M('C - C - C - OH'),'+ I⁻ (NaI(aq))'],n:'OH⁻ attacks the carbon bonded to I (curly arrow on the slide).'}],
+'halogenoalkane>alkene':[
+{l:[M('C - C - C - I','. . |','. . H'),'+ NaOCH₂CH₃'],r:[M('C - C = C'),'+ NaI + CH₃OCH₃ (HOCH₂CH₃)']},
+{l:[M('C - C - Br'),'+ NaOCH₂CH₃'],r:[ETH,'+ NaBr + HOCH₂CH₃']}],
+'halogenoalkane>amine':[
+{l:[M('C - C - C - Cl'),'+',M('H - N - C - C','. . |','. . H')],r:[M('C - C - C - N - C - C','. . . . . . |','. . . . . . H'),'+ HCl']}],
+'alcohol>alkene':[
+{l:[M('. . H','. . |','C - C - C - OH')],a:['H₂SO₄'],r:[M('C - C = C'),'+ H₂O']},
+{l:[M('C - C - OH')],a:['H₂SO₄'],r:[ETH,'+ H₂O']}],
+'alcohol + alcohol>ether':[
+{l:[M('C - C - OH'),'+',M('HO - C - C - C')],r:['H₂O +',M('C - C - O - C - C - C')]}],
+'primary alcohol>aldehyde':[
+{l:[M('C - C - C - OH')],a:['[+O]'],r:[ALD,'+ H₂']}],
+'aldehyde>carboxylic acid':[
+{l:[ALD],a:['[+O]'],b:['reflux','H₂O'],r:[ACID,'+ H₂']}],
+'secondary alcohol>ketone':[
+{l:[SEC],a:['[+O]'],r:[KET,'+ H₂']}],
+'tertiary alcohol>no reaction':[
+{l:[M('. . OH','. . |','C - C - C','. . |','. . C')],a:['[+O]'],r:['No Rxn']}],
+'carboxylic acid>aldehyde':[
+{l:[ACID,'+ H₂'],a:['[+H]'],r:[ALD,'+ H₂O']}],
+'aldehyde>primary alcohol':[
+{l:[ALD,'+ H₂'],a:['[+H]'],r:[M('. . . . OH','. . . . |','C - C - C - H','. . . . |','. . . . H')]}],
+'ketone>secondary alcohol':[
+{l:[KET,'+ H₂'],a:['[+H]'],r:[SEC]}],
+'carboxylic acid + alcohol>ester':[
+{l:[M('. . . . O','. . . . ‖','C - C - C - OH'),'+',M('HO - C - C')],r:['H₂O +',M('. . . . O','. . . . ‖','C - C - C - O - C - C')]}],
+'carboxylic acid + amine>amide':[
+{l:[M('. . O','. . ‖','. . C - C - C - C','. /','HO'),'+',M('H - N - C','. . |','. . C','. . |','. . C')],r:['H₂O +',M('. . . . O','. . . . ‖','C - N - C - C - C - C','. . |','. . C','. . |','. . C')]}],
+'benzene>halogenobenzene':[
+{l:[M('Bz'),'+ X₂'],a:['FeBr₃'],r:[M('X','|','Bz'),'+ HX']}],
+'benzene>nitrobenzene':[
+{l:[M('Bz'),'+ HNO₃'],a:['H₂SO₄'],b:['Δ'],r:[M('NO₂','|','Bz'),'+ H₂O']}],
+'nitrobenzene>phenylamine':[
+{l:[M('NO₂','|','Bz'),'+ NH₃'],a:['Sn','[+H]'],b:['reflux','NaOH'],r:[M('NH₂','|','Bz'),'+ HNO₂']}],
+};
 const R=[
 ['Alkanes'],
-['alkane','halogenoalkane','sub','X₂ + UV light (radical: initiation, propagation, termination)','HX','Only substitution is possible. Show 2 propagation steps and 1 termination step.'],
+['alkane','halogenoalkane','sub','+ X₂','HX','Only substitution is possible. Show 2 propagation steps and 1 termination step.',['UV'],['light'],'41–42'],
 ['Alkenes and alkynes'],
-['alkene','alkane','add','H₂, Ni catalyst (or Pt/Pd), heat','none','Addition of hydrogen'],
-['alkyne','alkane','add','2H₂, Ni catalyst, heat','none','Needs two H₂, one per π bond'],
-['alkene','dihalogenoalkane','add','X₂ (e.g. Br₂)','none','Halogenation; Br₂ decolourises'],
-['alkene','halogenoalkane','add','HX (binary acid, e.g. HCl, HBr)','none','Markovnikov: H goes to the C with more H'],
-['alkene','alcohol','add','H₂O (acid catalyst)','none','Hydration; Markovnikov applies'],
-['alkene','poly(alkene)','add','many monomers join','none','Needs C=C or C≡C. Chain stopped with H₂, X₂ or acid.'],
+['alkene','alkane','add','+ H₂','none','Addition of hydrogen',['(Pt/Pd)','Ni'],['Δ'],'45'],
+['alkyne','alkane','add','+ 2H₂','none','',['Ni'],['Δ'],'45'],
+['alkene','dihalogenoalkane','add','+ X₂ (e.g. Br₂)','none','Halogenation',[],[],'46'],
+['alkene','halogenoalkane','add','+ HX (binary acid, e.g. HCl, HBr)','none','Markovnikov: H goes to the C with more H',[],[],'46–47'],
+['alkene','alcohol','add','+ H₂O','none','Markovnikov: H goes to the C with more H',[],[],'47'],
+['alkene','polymer','add','many monomers join','none','Needs C=C or C≡C. Chain stopped with H₂, X₂ or acid.',[],[],'57'],
+['alkyne','polymer','add','many monomers join','none','Needs C=C or C≡C. Chain stopped with H₂, X₂ or acid.',[],[],'57'],
 ['Halogenoalkanes'],
-['halogenoalkane','alcohol','sub','NaOH(aq), OH⁻ nucleophile','NaX','Nucleophilic substitution'],
-['halogenoalkane','alkene','eli','NaOCH₂CH₃ (sodium ethoxide)','NaX + ethanol','Removes X and an H from the next carbon'],
-['halogenoalkane','amine','sub','an amine','HX','N must have at least 1 H to lose'],
+['halogenoalkane','alcohol','sub','+ OH⁻ (typically add NaOH(aq))','NaX','Nucleophilic substitution',[],[],'43'],
+['halogenoalkane','alkene','eli','+ NaOCH₂CH₃','NaX + ethanol','',[],[],'44, 48'],
+['halogenoalkane','amine','sub','+ an amine','HX','N must have at least 1 H to lose',[],[],'48'],
 ['Alcohols'],
-['alcohol','alkene','eli','conc. H₂SO₄','H₂O','Dehydration'],
-['alcohol + alcohol','ether','con','two alcohols','H₂O','OH from one, H from the other'],
-['primary alcohol','aldehyde','ox','[O] K₂Cr₂O₇','H₂O','Primary C has 2 H'],
-['aldehyde','carboxylic acid','ox','[O] K₂Cr₂O₇, reflux, H₂O','H₂O','Reflux pushes it all the way to acid'],
-['secondary alcohol','ketone','ox','[O] K₂Cr₂O₇','H₂O','Secondary C has 1 H'],
-['tertiary alcohol','no reaction','ox','[O] K₂Cr₂O₇','','No H on the C–OH carbon'],
-['carboxylic acid','aldehyde','red','[H] LiAlH₄','H₂O','Reverse of oxidation'],
-['aldehyde','primary alcohol','red','[H] LiAlH₄','none',''],
-['ketone','secondary alcohol','red','[H] LiAlH₄','none',''],
+['alcohol','alkene','eli','','H₂O','',['H₂SO₄'],[],'44, 48'],
+['alcohol + alcohol','ether','con','+ another alcohol','H₂O','OH from one, H from the other',[],[],'49'],
+['primary alcohol','aldehyde','ox','','H₂O','Primary C has 2 H. Uses K₂Cr₂O₇.',['[+O]'],[],'49'],
+['aldehyde','carboxylic acid','ox','','none','Uses K₂Cr₂O₇.',['[+O]'],['reflux','H₂O'],'50'],
+['secondary alcohol','ketone','ox','','H₂O','Secondary C has 1 H. Uses K₂Cr₂O₇.',['[+O]'],[],'50'],
+['tertiary alcohol','no reaction','ox','','','No H on the C–OH carbon',['[+O]'],[],'50'],
+['carboxylic acid','aldehyde','red','','H₂O','Reverse of oxidation. Reducing agent: LiAlH₄.',['[+H]'],[],'51'],
+['aldehyde','primary alcohol','red','','none','Reducing agent: LiAlH₄.',['[+H]'],[],'51'],
+['ketone','secondary alcohol','red','','none','Reducing agent: LiAlH₄.',['[+H]'],[],'51'],
 ['Carboxylic acids'],
-['carboxylic acid + alcohol','ester','con','acid + alcohol','H₂O','OH from the acid, H from the alcohol'],
-['carboxylic acid + amine','amide','con','acid + amine','H₂O','OH from the acid, H from the N'],
+['carboxylic acid + alcohol','ester','con','+ alcohol','H₂O','OH from the acid, H from the alcohol',[],[],'52'],
+['carboxylic acid + amine','amide','con','+ amine','H₂O','OH from the acid, H from the N',[],[],'52'],
 ['Benzene'],
-['benzene','halogenobenzene','sub','X₂, FeBr₃ catalyst','HX','Substitution keeps the stable ring'],
-['benzene','nitrobenzene','sub','HNO₃, H₂SO₄, heat','H₂O','Nitration'],
-['nitrobenzene','phenylamine','red','Sn, [H], reflux, then NaOH','H₂O','Phenylamine can then act as the amine on halogenoalkanes'],
+['benzene','halogenobenzene','sub','+ X₂','HX','Substitution keeps the stable ring',['FeBr₃'],[],'53'],
+['benzene','nitrobenzene','sub','+ HNO₃','H₂O','',['H₂SO₄'],['Δ'],'53'],
+['nitrobenzene','phenylamine','red','','H₂O','',['Sn','[+H]'],['reflux','NaOH'],'54'],
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('rx').innerHTML=R.map(r=>r.length===1?`<tr class="grp-h"><td colspan="6">${e(r[0])}</td></tr>`:`<tr><td>${e(r[0])}</td><td>${e(r[1])}</td><td><span class="tag" style="background:${C[r[2]][0]}">${C[r[2]][1]}</span></td><td>${e(r[3])}</td><td>${e(r[4])}</td><td>${e(r[5])}</td></tr>`).join('');
+const arw=(a,b)=>(a&&a.length)||(b&&b.length)?`<span class="arw"><span class="ab">${(a||[]).map(e).join('<br>')}</span><span class="ln"></span><span class="ab">${(b||[]).map(e).join('<br>')}</span></span>`:'<span class="arw plain"><span class="ln"></span></span>';
+const reag=r=>`${r[3]?`<span>${e(r[3])}</span> `:''}${(r[6].length||r[7].length)?arw(r[6],r[7]):''}`;
+const exd=document.getElementById('exd'),exBody=document.getElementById('ex-body'),exTitle=document.getElementById('ex-title');
+const item=x=>typeof x==='string'?`<span class="et">${e(x)}</span>`:molSVG(x.m);
+const openEx=r=>{
+const ex=EX[`${r[0]}>${r[1]}`]||[];
+exTitle.textContent=`${r[0]} → ${r[1]}`;
+exBody.innerHTML=`<p class="mute">Slide ${e(r[8])} · <span class="tag" style="background:${C[r[2]][0]}">${C[r[2]][1]}</span></p>`+ex.map(x=>(x.ns?'<p class="warn">⚠ Not from slides</p>':'')+(x.h?`<h4>${e(x.h)}</h4>`:x.l?`<div class="eq">${x.l.map(item).join('')}${arw(x.a,x.b)}${x.r.map(item).join('')}</div>${x.n?`<p class="exn">${e(x.n)}</p>`:''}`:`<p class="exn">${e(x.n)}</p>`)).join('')+((NOTES[`${r[0]}>${r[1]}`]||[]).length?`<div class="snotes"><h4>Notes from the slides</h4><ul>${NOTES[`${r[0]}>${r[1]}`].map(t=>`<li>${e(t)}</li>`).join('')}</ul></div>`:'');
+exd.showModal();
+};
+document.getElementById('ex-close').addEventListener('click',()=>exd.close());
+exd.addEventListener('click',ev=>{if(ev.target===exd)exd.close()});
+const routeReactions=R.filter(r=>r.length>1);
+const routeCompounds=[...new Set(routeReactions.flatMap(r=>r[0].split(/\s+\+\s+/).concat(r[1]==='no reaction'?[]:[r[1]])))].sort((a,b)=>a.localeCompare(b));
+const routeForm=document.getElementById('route-form');
+const routeOrigin=document.getElementById('route-origin');
+const routeDestination=document.getElementById('route-destination');
+const routeStatus=document.getElementById('route-status');
+const routeSteps=document.getElementById('route-steps');
+const routeMap=document.querySelector('.map svg');
+const mapEdges=new Map([
+['alkene>polymer','M430 197 L430 86'],
+['alkyne>polymer','M150 167 L347 72'],
+['alkene>dihalogenoalkane','M482 197 L735 86'],
+['alkene>halogenoalkane','M505 210 L707 210'],
+['halogenoalkane>alkene','M708 232 L508 232'],
+['alkane>halogenoalkane','M196 405 L710 243'],
+['alkene>alkane','M362 243 L172 374'],
+['alkyne>alkane','M120 213 L120 374'],
+['alkene>alcohol','M405 243 L405 447'],
+['alcohol>alkene','M455 450 L455 246'],
+['halogenoalkane>alcohol','M800 243 L800 447'],
+['halogenoalkane>amine','M890 220 L1012 220'],
+['alcohol + alcohol>ether','M900 580 L958 674'],
+['primary alcohol>aldehyde','M285 568 L285 674'],
+['aldehyde>carboxylic acid','M285 723 L285 834'],
+['secondary alcohol>ketone','M545 568 L545 674'],
+['carboxylic acid>aldehyde','M315 677 L315 571'],
+['aldehyde>primary alcohol','M315 837 L315 726'],
+['ketone>secondary alcohol','M575 677 L575 571'],
+['carboxylic acid + alcohol>ester','M395 860 L582 860'],
+['carboxylic acid + amine>amide','M300 883 L300 930 L1090 930 L1090 886'],
+['benzene>halogenobenzene','M375 1035 L228 1035'],
+['benzene>nitrobenzene','M505 1035 L662 1035'],
+['nitrobenzene>phenylamine','M825 1035 L942 1035']
+]);
+const mapArrows=[...routeMap.querySelectorAll('path[marker-end]')];
+for(const compound of routeCompounds){
+const option=document.createElement('option');
+option.value=compound;
+option.textContent=compound;
+routeOrigin.appendChild(option.cloneNode(true));
+routeDestination.appendChild(option);
+}
+const isInputMatch=(required,current)=>required===current||(required==='alcohol'&&/^(primary|secondary|tertiary) alcohol$/.test(current))||(current==='alcohol'&&/^(primary|secondary|tertiary) alcohol$/.test(required));
+const findRoute=(origin,destination)=>{
+if(origin===destination)return [];
+const queue=[{compound:origin,steps:[]}],visited=new Set([origin]);
+while(queue.length){
+const current=queue.shift();
+for(const reaction of routeReactions){
+if(reaction[1]==='no reaction')continue;
+const requirements=reaction[0].split(/\s+\+\s+/);
+const matchedIndex=requirements.findIndex(required=>isInputMatch(required,current.compound));
+if(matchedIndex<0||visited.has(reaction[1]))continue;
+const step={reaction,current:current.compound,matchedRequirement:requirements[matchedIndex],coReactants:requirements.filter((_,index)=>index!==matchedIndex)};
+const steps=current.steps.concat(step);
+if(reaction[1]===destination)return steps;
+visited.add(reaction[1]);
+queue.push({compound:reaction[1],steps});
+}
+}
+return null;
+};
+const clearRouteMap=()=>{
+for(const arrow of mapArrows)arrow.classList.remove('route-muted','route-highlight');
+for(const node of routeMap.querySelectorAll('.route-origin,.route-destination'))node.classList.remove('route-origin','route-destination');
+};
+const markRouteNode=(compound,role)=>{
+const aliases={'primary alcohol':'primary','secondary alcohol':'secondary','tertiary alcohol':'tertiary','phenylamine':'phenylamine (benzenamine)'};
+const label=(aliases[compound]||compound).toLowerCase();
+for(const rect of routeMap.querySelectorAll('rect.nd')){
+const text=rect.nextElementSibling;
+if(text&&text.classList.contains('nt')&&text.textContent.trim().toLowerCase()===label)rect.classList.add(`route-${role}`);
+}
+if(compound==='alcohol'){
+for(const text of routeMap.querySelectorAll('text.gl')){
+if(text.textContent.trim().toLowerCase()==='alcohol'&&text.previousElementSibling.classList.contains('grp'))text.previousElementSibling.classList.add(`route-${role}`);
+}
+}
+};
+const showRoute=(origin,destination,steps)=>{
+clearRouteMap();
+while(routeSteps.firstChild)routeSteps.removeChild(routeSteps.firstChild);
+if(!steps){
+routeStatus.textContent=`No route is listed from ${origin} to ${destination}.`;
+return;
+}
+const activePaths=new Set(steps.map(step=>mapEdges.get(`${step.reaction[0]}>${step.reaction[1]}`)).filter(Boolean));
+if(steps.length){
+for(const arrow of mapArrows){
+if(activePaths.has(arrow.getAttribute('d')))arrow.classList.add('route-highlight');
+else arrow.classList.add('route-muted');
+}
+}
+markRouteNode(origin,'origin');
+markRouteNode(destination,'destination');
+if(!steps.length){
+routeStatus.textContent=`${origin} is already the destination; no reaction is needed.`;
+return;
+}
+routeStatus.textContent=`${steps.length} reaction ${steps.length===1?'step':'steps'} from ${origin} to ${destination}:`;
+for(const step of steps){
+const reaction=step.reaction;
+const item=document.createElement('li');
+const heading=document.createElement('strong');
+const detail=document.createElement('span');
+heading.textContent=`${reaction[0]} → ${reaction[1]}`;
+const details=[`Type: ${e(C[reaction[2]][1])}`,`Reagents: ${reag(reaction)}`];
+if(step.coReactants.length)details.push(`Also add: ${e(step.coReactants.join(' + '))}`);
+if(step.current==='alcohol'&&/^(primary|secondary|tertiary) alcohol$/.test(step.matchedRequirement))details.push(`Choose a ${e(step.matchedRequirement)}`);
+if(reaction[4]&&reaction[4]!=='none')details.push(`By-product: ${e(reaction[4])}`);
+if(reaction[5])details.push(e(reaction[5]));
+detail.innerHTML=details.join(' · ');
+const vb=document.createElement('button');vb.type='button';vb.className='exbtn';vb.textContent='Slide example';vb.addEventListener('click',()=>openEx(reaction));detail.append(' ',vb);
+item.append(heading,detail);
+routeSteps.appendChild(item);
+}
+};
+routeForm.addEventListener('submit',event=>{
+event.preventDefault();
+const origin=routeOrigin.value,destination=routeDestination.value;
+showRoute(origin,destination,findRoute(origin,destination));
+});
+const rxBody=document.getElementById('rx');
+rxBody.innerHTML=R.map((r,i)=>r.length===1?`<tr class="grp-h"><td colspan="7">${e(r[0])}</td></tr>`:`<tr class="rxr" data-i="${i}"><td>${e(r[0])}</td><td>${e(r[1])}</td><td><span class="tag" style="background:${C[r[2]][0]}">${C[r[2]][1]}</span></td><td>${reag(r)}</td><td>${e(r[4])}</td><td>${e(r[5])}</td><td><button type="button" class="exbtn">View</button></td></tr>`).join('');
+rxBody.addEventListener('click',ev=>{const tr=ev.target.closest('tr.rxr');if(tr)openEx(R[+tr.dataset.i])});
+const svgNS='http://www.w3.org/2000/svg';
+for(const [key,d] of mapEdges){
+const rx=R.find(r=>r.length>1&&`${r[0]}>${r[1]}`===key);
+const orig=mapArrows.find(p=>p.getAttribute('d')===d);
+if(!rx||!orig)continue;
+const hit=document.createElementNS(svgNS,'path');
+hit.setAttribute('d',d);hit.setAttribute('class','hit');
+const t=document.createElementNS(svgNS,'title');t.textContent=`${rx[0]} → ${rx[1]}: click for the slide example`;hit.appendChild(t);
+hit.addEventListener('click',()=>openEx(rx));
+routeMap.appendChild(hit);
+}
 }
 </script>
 </body>
